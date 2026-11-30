@@ -1,0 +1,166 @@
+{
+  "dev": {
+    "episodes": 70,
+    "events": 512,
+    "stages": {
+      "original_three_rules": {
+        "review_items": 42,
+        "tp": 28,
+        "fp": 7,
+        "fn": 7,
+        "tn": 28,
+        "precision": 0.8,
+        "recall": 0.8,
+        "fpr": 0.2
+      },
+      "original_three_add_correlation": {
+        "review_items": 35,
+        "tp": 28,
+        "fp": 7,
+        "fn": 7,
+        "tn": 28,
+        "precision": 0.8,
+        "recall": 0.8,
+        "fpr": 0.2
+      },
+      "original_three_add_score_cutoff_40": {
+        "review_items": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 29,
+        "tn": 35,
+        "precision": 1.0,
+        "recall": 0.171,
+        "fpr": 0.0
+      },
+      "add_R3": {
+        "review_items": 49,
+        "tp": 28,
+        "fp": 7,
+        "fn": 7,
+        "tn": 28,
+        "precision": 0.8,
+        "recall": 0.8,
+        "fpr": 0.2
+      },
+      "add_R3_and_correlation": {
+        "review_items": 35,
+        "tp": 28,
+        "fp": 7,
+        "fn": 7,
+        "tn": 28,
+        "precision": 0.8,
+        "recall": 0.8,
+        "fpr": 0.2
+      },
+      "add_R3_correlation_and_score_cutoff_40": {
+        "review_items": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 29,
+        "tn": 35,
+        "precision": 1.0,
+        "recall": 0.171,
+        "fpr": 0.0
+      },
+      "all_five_rules": {
+        "review_items": 56,
+        "tp": 28,
+        "fp": 14,
+        "fn": 7,
+        "tn": 21,
+        "precision": 0.667,
+        "recall": 0.8,
+        "fpr": 0.4
+      }
+    }
+  },
+  "test": {
+    "episodes": 70,
+    "events": 512,
+    "stages": {
+      "original_three_rules": {
+        "review_items": 42,
+        "tp": 28,
+        "fp": 7,
+        "fn": 7,
+        "tn": 28,
+        "precision": 0.8,
+        "recall": 0.8,
+        "fpr": 0.2
+      },
+      "original_three_add_correlation": {
+        "review_items": 35,
+        "tp": 28,
+        "fp": 7,
+        "fn": 7,
+        "tn": 28,
+        "precision": 0.8,
+        "recall": 0.8,
+        "fpr": 0.2
+      },
+      "original_three_add_score_cutoff_40": {
+        "review_items": 7,
+        "tp": 7,
+        "fp": 0,
+        "fn": 28,
+        "tn": 35,
+        "precision": 1.0,
+        "recall": 0.2,
+        "fpr": 0.0
+      },
+      "add_R3": {
+        "review_items": 49,
+        "tp": 28,
+        "fp": 7,
+        "fn": 7,
+        "tn": 28,
+        "precision": 0.8,
+        "recall": 0.8,
+        "fpr": 0.2
+      },
+      "add_R3_and_correlation": {
+        "review_items": 35,
+        "tp": 28,
+        "fp": 7,
+        "fn": 7,
+        "tn": 28,
+        "precision": 0.8,
+        "recall": 0.8,
+        "fpr": 0.2
+      },
+      "add_R3_correlation_and_score_cutoff_40": {
+        "review_items": 7,
+        "tp": 7,
+        "fp": 0,
+        "fn": 28,
+        "tn": 35,
+        "precision": 1.0,
+        "recall": 0.2,
+        "fpr": 0.0
+      },
+      "all_five_rules": {
+        "review_items": 56,
+        "tp": 28,
+        "fp": 14,
+        "fn": 7,
+        "tn": 21,
+        "precision": 0.667,
+        "recall": 0.8,
+        "fpr": 0.4
+      }
+    }
+  },
+  "public_log": {
+    "parsed": 518,
+    "ignored": 1482,
+    "raw_alerts": 15,
+    "alerts_by_rule": {
+      "R1": 5,
+      "R2": 5,
+      "R3": 5
+    },
+    "incidents": 7,
+    "priority": 2
+  }
+}

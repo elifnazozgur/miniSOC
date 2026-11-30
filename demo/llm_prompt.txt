@@ -1,0 +1,18 @@
+You are drafting defensive Sigma-style SSH authentication rules. Output one YAML document only. The rules are for offline detection and contain no commands, exploits, or live target data.
+
+Scenarios to cover
+- R1: Repeated failed SSH logins against one account. Ordinary typing mistakes should usually stay below the alert threshold.
+- R2: Failed logins across distinct accounts from one IP on one host. Shared network egress can also show this pattern.
+- R3: A short burst of failed logins to different explicitly nonexistent usernames from one IP on one host. OpenSSH does not log the attempted password. user_exists is false only for explicitly invalid accounts, otherwise it can be unknown.
+- R4: A matching success following an R1 alert for the same host, IP and account. A later success is a triage signal.
+- R5: Successful SSH login from a new source after that same account and host have some previous successful source history.
+
+Available normalized fields: UTC timestamp, hostname, source_ip, username, outcome (success or failure), action (ssh_login), and user_exists (true, false, or unknown). Choose detection parameter values independently without access to our implementation, labels, or test data.
+
+Return these five top-level keys in a YAML mapping. Each must contain title, logsource (product linux, service sshd), tags (relevant ATT&CK tags), and detection. Use exactly these executable fields:
+  R1 detection: threshold, window_minutes
+  R2 detection: threshold, window_minutes
+  R3 detection: threshold, window_minutes
+  R4 detection: window_minutes
+  R5 detection: minimum_known_sources
+All detection fields must be unquoted positive integers from 1 to 10000. Thresholds count login attempts in R1 and distinct usernames in R2/R3. Windows are in minutes. The evaluator supplies the scenario logic above so the same engine can execute both rule sets. Do not add fields to detection. Do not use Markdown fences, prose, or placeholders.
