@@ -136,6 +136,8 @@ in fresh sessions, saving their unedited rule parameter sets under
 $env:PYTHONPATH = "src"
 python demo/evaluate.py --llm-rules demo/llm_rules/claude.yaml
 python demo/r5_controlled_experiment.py
+# Download the Loghub sample first on a fresh clone (excluded by .gitignore *.log):
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/logpai/loghub/master/OpenSSH/OpenSSH_2k.log" -OutFile "data/sample/OpenSSH_2k.log"
 python demo/d2_manual_audit.py
 ```
 

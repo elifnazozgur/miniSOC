@@ -102,4 +102,9 @@ def audit_public_log(log_path: Path, year: int = 2020) -> dict:
 
 if __name__ == "__main__":
     sample = Path(__file__).resolve().parents[1] / "data" / "sample" / "OpenSSH_2k.log"
+    if not sample.exists():
+        raise SystemExit(
+            f"Missing {sample}. Download Loghub OpenSSH_2k.log first "
+            "(see README.md for the PowerShell download command)."
+        )
     print(json.dumps(audit_public_log(sample), indent=2))
