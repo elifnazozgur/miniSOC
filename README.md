@@ -8,16 +8,21 @@ once using `python -m pip install -r requirements.txt`.
 
 ```sh
 PYTHONPATH=src python -m minisoc path/to/auth.log --year 2026 --db alerts.sqlite3
+PYTHONPATH=src python -m minisoc --serve
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
 In PowerShell, first run `$env:PYTHONPATH = "src"`, then run the Python
 commands without the `PYTHONPATH=src` prefix.
 
-The command outputs JSON with parsed and ignored line counts and ordered
-alerts. Omit `--db` for JSON output alone. The SQLite `alerts` table
-keeps one row per rule, timestamp, host, source IP and username (where
-applicable). Running the same file again updates matching rows.
+The CLI supports file paths or `-` (stdin), and outputs JSON with parsed and
+ignored line counts and ordered alerts. Omit `--db` for JSON output alone. The
+SQLite `alerts` table keeps one row per rule, timestamp, host, source IP and
+username (where applicable). Running the same file again updates matching rows.
+Pass `--serve` to launch the local interactive web analyzer (`http://127.0.0.1:8000`)
+where logs can be pasted, uploaded, or replayed live. Pass `--correlate-by
+source_or_account` to also merge alerts sharing a target username on the same
+host within 60 minutes.
 
 R1 flags repeated failures for one account. R2 flags failures across
 multiple accounts. R3 flags a burst of five distinct explicitly invalid
@@ -115,25 +120,34 @@ stages on the same episodes so duplicate alerts do not inflate true positives.
 
 Public sample: [Loghub OpenSSH](https://github.com/logpai/loghub/tree/master/OpenSSH).
 With all five rules the sample produced 518 parsed records, 1,482 ignored
-lines, 15 alerts and 7 incidents, of which 2 met the priority cutoff.
-It provides format-coverage and alert-volume checks. Verified attack labels
-are unavailable for this sample.
+lines, 15 alerts and 7 source-correlated incidents (6 when also correlating by
+target account), of which 2 met the priority cutoff (`score >= 40`). Manual
+inspection of all 7 flagged incidents in `demo/d2_manual_audit.py` confirmed
+7/7 true hostile brute-force/spraying bursts (`100%` precision among flagged
+cards).
 
-## LLM comparison
+## LLM comparison & R5 controlled follow-up
 
-Send the contents of `demo/llm_prompt.txt` to a free LLM service in a new
-conversation. Save its returned YAML as `llm_rules.yaml` and retain the
-service and model name. If the response uses Markdown fences, save only
-the enclosed YAML. Keep its chosen numbers unchanged. Run:
+The contents of `demo/llm_prompt.txt` were sent to Gemini, ChatGPT, and Claude
+in fresh sessions, saving their unedited rule parameter sets under
+`demo/llm_rules/` (`gemini.yaml`, `chatgpt.yaml`, `claude.yaml`). Run:
 
 ```powershell
 $env:PYTHONPATH = "src"
-python demo/evaluate.py --llm-rules llm_rules.yaml
+python demo/evaluate.py --llm-rules demo/llm_rules/claude.yaml
+python demo/r5_controlled_experiment.py
+python demo/d2_manual_audit.py
 ```
 
-Compare the `llm_comparison` entries for the same 70 test episodes, all five
-rules, and the same raw-alert decision. The prompt supplies the scenario
-logic and MiniSOC's supported Sigma-style schema. The experiment measures
-LLM-generated rule parameters with a shared engine. It does not measure
-import compatibility with generic Sigma backends. The external model result
-remains pending. The manual results are in `demo/evaluation_results.json`.
+On the 70-episode test split, all five rules yielded:
+- **Manual defaults:** 56 alerts, TP=28, FP=14, Precision=66.7%, Recall=80.0%
+- **Gemini:** 62 alerts, TP=28, FP=17, Precision=62.2%, Recall=80.0%
+- **ChatGPT:** 46 alerts, TP=27, FP=12, Precision=69.2%, Recall=77.1%
+- **Claude:** 49 alerts, TP=28, FP=7, Precision=80.0%, Recall=80.0%
+
+Because the 70-episode set contains only benign new-IP logins, `demo/r5_controlled_experiment.py`
+tests R5 (`minimum_known_sources`: 1 vs. 2) across 4 controlled cases (1 vs. 2 prior IPs,
+benign vs. unauthorized). Raising the requirement to 2 known IPs cut 1 false positive
+but missed 1 unauthorized login (`Recall: 100% -> 50%`). All consolidated outputs are
+stored in `demo/evaluation_results.json`. The prompt measures LLM-generated rule parameters
+on a shared Python engine rather than generic stateless Sigma transpilation.

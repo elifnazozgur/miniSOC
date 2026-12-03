@@ -151,6 +151,120 @@
       }
     }
   },
+  "llm_comparisons": {
+    "manual": {
+      "review_items": 56,
+      "tp": 28,
+      "fp": 14,
+      "fn": 7,
+      "tn": 21,
+      "precision": 0.667,
+      "recall": 0.8,
+      "fpr": 0.4
+    },
+    "gemini": {
+      "review_items": 62,
+      "tp": 28,
+      "fp": 17,
+      "fn": 7,
+      "tn": 18,
+      "precision": 0.622,
+      "recall": 0.8,
+      "fpr": 0.486
+    },
+    "chatgpt": {
+      "review_items": 46,
+      "tp": 27,
+      "fp": 12,
+      "fn": 8,
+      "tn": 23,
+      "precision": 0.692,
+      "recall": 0.771,
+      "fpr": 0.343
+    },
+    "claude": {
+      "review_items": 49,
+      "tp": 28,
+      "fp": 7,
+      "fn": 7,
+      "tn": 28,
+      "precision": 0.8,
+      "recall": 0.8,
+      "fpr": 0.2
+    }
+  },
+  "r5_controlled": {
+    "minisoc_min_1": {
+      "minimum_known_sources": 1,
+      "tp": 2,
+      "fp": 2,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "cases": [
+        {
+          "case": "benign_1_known",
+          "unauthorized": false,
+          "prior_known_ips": 1,
+          "flagged": true
+        },
+        {
+          "case": "unauthorized_1_known",
+          "unauthorized": true,
+          "prior_known_ips": 1,
+          "flagged": true
+        },
+        {
+          "case": "benign_2_known",
+          "unauthorized": false,
+          "prior_known_ips": 2,
+          "flagged": true
+        },
+        {
+          "case": "unauthorized_2_known",
+          "unauthorized": true,
+          "prior_known_ips": 2,
+          "flagged": true
+        }
+      ]
+    },
+    "claude_min_2": {
+      "minimum_known_sources": 2,
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "tn": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "cases": [
+        {
+          "case": "benign_1_known",
+          "unauthorized": false,
+          "prior_known_ips": 1,
+          "flagged": false
+        },
+        {
+          "case": "unauthorized_1_known",
+          "unauthorized": true,
+          "prior_known_ips": 1,
+          "flagged": false
+        },
+        {
+          "case": "benign_2_known",
+          "unauthorized": false,
+          "prior_known_ips": 2,
+          "flagged": true
+        },
+        {
+          "case": "unauthorized_2_known",
+          "unauthorized": true,
+          "prior_known_ips": 2,
+          "flagged": true
+        }
+      ]
+    }
+  },
   "public_log": {
     "parsed": 518,
     "ignored": 1482,
@@ -162,5 +276,180 @@
     },
     "incidents": 7,
     "priority": 2
+  },
+  "public_log_audit": {
+    "parsed": 518,
+    "ignored": 1482,
+    "ignored_breakdown": {
+      "pam_auth_failure_companion": 494,
+      "disconnect_notice": 468,
+      "pam_check_pass_companion": 135,
+      "standalone_invalid_user_notice": 113,
+      "preauth_invalid_user_companion": 113,
+      "reverse_dns_warning": 85,
+      "connection_closed": 34,
+      "other": 20,
+      "missing_banner_probe": 10,
+      "pam_max_retries_notice": 7,
+      "rsyslog_repeated_summary": 2,
+      "double_space_invalid_username": 1
+    },
+    "raw_alerts": 15,
+    "incidents_by_source": 7,
+    "priority_by_source": 2,
+    "incidents_by_source_or_account": 6,
+    "priority_by_source_or_account": 2,
+    "manual_precision": 1.0,
+    "manual_tp": 7,
+    "manual_fp": 0,
+    "incidents": [
+      {
+        "source_ip": "187.141.143.180",
+        "start": "2020-12-10T09:13:38+00:00",
+        "end": "2020-12-10T09:17:28+00:00",
+        "score": 46.0,
+        "severity": "medium",
+        "failed_attempts": 53,
+        "accounts": [
+          "butter",
+          "eoor",
+          "oracle",
+          "postgres",
+          "redhat",
+          "root"
+        ],
+        "rules": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "manual_label": "TP",
+        "rationale": "TP: automated brute force + invalid-user dictionary probe (53 failures: root, oracle, postgres, redhat, butter, eoor)"
+      },
+      {
+        "source_ip": "183.62.140.253",
+        "start": "2020-12-10T10:54:50+00:00",
+        "end": "2020-12-10T10:55:47+00:00",
+        "score": 40.5,
+        "severity": "medium",
+        "failed_attempts": 39,
+        "accounts": [
+          "dff",
+          "oracle",
+          "root",
+          "test",
+          "ubuntu",
+          "zhangyan"
+        ],
+        "rules": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "manual_label": "TP",
+        "rationale": "TP: automated brute force + invalid-user dictionary probe (39 failures: root, oracle, ubuntu, test, dff, zhangyan)"
+      },
+      {
+        "source_ip": "5.188.10.180",
+        "start": "2020-12-10T08:25:41+00:00",
+        "end": "2020-12-10T08:26:24+00:00",
+        "score": 29.5,
+        "severity": "low",
+        "failed_attempts": 17,
+        "accounts": [
+          "0",
+          "1234",
+          "admin",
+          "default",
+          "ftp",
+          "guest"
+        ],
+        "rules": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "manual_label": "TP",
+        "rationale": "TP: brute force + default-credential scan (17 failures: admin, ftp, guest, default, 1234, 0)"
+      },
+      {
+        "source_ip": "103.99.0.122",
+        "start": "2020-12-10T09:11:34+00:00",
+        "end": "2020-12-10T09:11:40+00:00",
+        "score": 24.5,
+        "severity": "low",
+        "failed_attempts": 7,
+        "accounts": [
+          "1234",
+          "admin",
+          "anonymous",
+          "root",
+          "support",
+          "user"
+        ],
+        "rules": [
+          "R2",
+          "R3"
+        ],
+        "manual_label": "TP",
+        "rationale": "TP: fast password-spraying / invalid-user burst (7 failures across 6 accounts in 6 seconds)"
+      },
+      {
+        "source_ip": "103.99.0.122",
+        "start": "2020-12-10T11:03:56+00:00",
+        "end": "2020-12-10T11:04:04+00:00",
+        "score": 24.5,
+        "severity": "low",
+        "failed_attempts": 7,
+        "accounts": [
+          "1234",
+          "admin",
+          "anonymous",
+          "root",
+          "support",
+          "user"
+        ],
+        "rules": [
+          "R2",
+          "R3"
+        ],
+        "manual_label": "TP",
+        "rationale": "TP: repeat fast password-spraying / invalid-user burst (~2 hours later, same 6 accounts)"
+      },
+      {
+        "source_ip": "112.95.230.3",
+        "start": "2020-12-10T07:28:16+00:00",
+        "end": "2020-12-10T07:28:16+00:00",
+        "score": 22.5,
+        "severity": "low",
+        "failed_attempts": 11,
+        "accounts": [
+          "pgadmin",
+          "root"
+        ],
+        "rules": [
+          "R1"
+        ],
+        "manual_label": "TP",
+        "rationale": "TP: targeted brute force against root/pgadmin (11 failures)"
+      },
+      {
+        "source_ip": "185.190.58.151",
+        "start": "2020-12-10T09:11:11+00:00",
+        "end": "2020-12-10T09:11:11+00:00",
+        "score": 22.5,
+        "severity": "low",
+        "failed_attempts": 11,
+        "accounts": [
+          "123",
+          "admin"
+        ],
+        "rules": [
+          "R1"
+        ],
+        "manual_label": "TP",
+        "rationale": "TP: targeted brute force against admin/123 (11 failures)"
+      }
+    ]
   }
 }
